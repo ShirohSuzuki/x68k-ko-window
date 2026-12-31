@@ -1,0 +1,14 @@
+# ビルド中間ファイル
+*.o
+*.elf
+*.a
+*.map
+*.lst
+*.log
+*.LOG
+
+# エディタ・OS
+*~
+*.bak
+.DS_Store
+Thumbs.db
