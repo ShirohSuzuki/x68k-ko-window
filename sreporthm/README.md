@@ -97,7 +97,7 @@ m68k-xelf-gcc -m68000 -nostdlib -Wl,-e,_main,--gc-sections \
 python3 elf2x68k.py -s -o sreportHM.win sreportHM.elf
 ```
 
-同梱の `sreportHM.win` は 3,964 バイトです。
+同梱の `sreportHM.win` は 3,976 バイトです。
 
 ## 検証状況
 

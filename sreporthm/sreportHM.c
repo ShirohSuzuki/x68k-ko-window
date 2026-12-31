@@ -120,8 +120,15 @@ update_lines()
 	ln = lines[0];
 	strcpy( ln, "     eps/     K" );
 	strnum( ln + 5, 5, sum >> 3 );
-	strnum( ln + 14, 5,
-		(unsigned int)(((long)_dos_malloc( 0xFFFFFF ) & 0xFFFFFF) >> 10) );
+	{ long mf = (long)_dos_malloc( 0xFFFFFF );
+	  /* Original text+0x508: MALLOC(0xFFFFFF); if result >=
+	     0x82000000 (completely unavailable) show 0, else mask
+	     0xFFFFFF (0x81xxxxxx = tail free bytes) >> 10 = KB.
+	     WINHI-launched clients get the same main-RAM tail
+	     free from the WSRVHI hook (kobhi8), so this matches
+	     sreport.win in both launch modes. */
+	  if( mf >= 0x82000000L ) mf = 0;
+	  strnum( ln + 14, 5, (unsigned int)((mf & 0xFFFFFF) >> 10) ); }
 
 	/* line 2: date / time */
 	t = iocs_call( 0x56, 0 );		/* _TIMEGET */
